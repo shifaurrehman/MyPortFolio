@@ -1,95 +1,100 @@
 import React from "react";
-import { experiences } from "../../constants";
+import { FiSmartphone, FiMonitor, FiServer, FiDatabase, FiMapPin } from "react-icons/fi";
+import { experience } from "../../constants";
+import SectionHeader from "../SectionHeader/SectionHeader";
+import Reveal from "../Reveal/Reveal";
+
+const disciplineIcons = {
+  "Mobile Application Development": FiSmartphone,
+  "Frontend Development": FiMonitor,
+  "Backend Development": FiServer,
+  "Database & Integration": FiDatabase,
+};
+
 const Experience = () => {
   return (
-    <section
-      id="experience"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-2"
-    >
-      {/* Section Title */}
-      <div className="text-center mb-16 ">
-        <h2 className="text-4xl font-bold text-white ">EXPERIENCE</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          A collection of my work experience and the roles I have taken in
-          various organizations
-        </p>
-      </div>
-      {/* Experience Timeline */}
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full "></div>
-        {/* Experience entries */}
-        {experiences.map((experience, index) => (
-          <div
-            key={experience.id}
-            className={`flex flex-col sm:flex-row items-center mb-16 ${
-              index % 2 == 0 ? "sm:justify-end" : "sm:justify-start"
-            }`}
-          >
-            {/* Timeline Circle */}
-            <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
-              <img
-                src={experience.img}
-                alt={experience.company}
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div>
-            {/* Content Section */}
-            <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
-                index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
-              } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
-            >
-              {/* Flex container for image and text */}
-              <div className="flex items-center space-x-8">
-                {/* company logo */}
-                <div className="w-16 h-16 bg-white rounded-md overflow-hidden">
-                  <img
-                    src={experience.img}
-                    alt={experience.company}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                {/* Role company name and date */}
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                      {experience.role}
-                    </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
-                      {experience.company}
-                    </h4>
-                  </div>
-                  {/* Date at the bottom */}
-                  <p className="text-sm text-gray-500 mt-2">
-                    {experience.date}
+    <section id="experience" className="border-t border-white/5 py-24 sm:py-28">
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+        <Reveal>
+          <SectionHeader
+            eyebrow="Experience"
+            title="Where I've Worked"
+            lede="One continuous role, growing in scope — from mobile development to features that span the full application stack."
+          />
+        </Reveal>
+
+        <Reveal>
+          <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+            {/* Role header */}
+            <header className="border-b border-white/10 p-6 sm:p-10">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-xl font-semibold text-white sm:text-2xl">
+                    {experience.role} · {experience.company}
+                  </h3>
+                  <p className="mt-2 inline-flex items-center gap-2 text-sm text-gray-400">
+                    <FiMapPin aria-hidden="true" className="text-[#a855f7]" />
+                    {experience.location}
                   </p>
                 </div>
-              </div>
-              {/* description */}
-              <div className="flex flex-row w-full p-x-2">
-                <p className="text-gray-400 mt-4 text-sm text-justify">
-                  {experience.desc}
+                <p className="rounded-full border border-[#8245ec]/40 bg-[#8245ec]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#c4a5f5]">
+                  {experience.date}
                 </p>
               </div>
-              {/* skills */}
-              <div className="mt-4">
-                <h2 className="font-medium text-white">Skills:</h2>
-                <ul className="flex flex-wrap mt-2">
-                  {experience.skills.map((skill, index) => (
-                    <li
-                      key={index}
-                      className="bg-[#8245ec] text-gray-300 px-4 py-1 text-xs sm:text-sm rounded-lg mr-2 mb-2 border border-gray-400"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-gray-400 sm:text-base">
+                {experience.summary.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
               </div>
+            </header>
+
+            {/* Disciplines */}
+            <div className="grid gap-x-10 gap-y-10 p-6 sm:p-10 lg:grid-cols-2">
+              {experience.disciplines.map((discipline) => {
+                const Icon = disciplineIcons[discipline.title] || FiServer;
+                return (
+                  <div key={discipline.title}>
+                    <h4 className="mb-4 flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider text-white">
+                      <Icon aria-hidden="true" className="text-lg text-[#a855f7]" />
+                      {discipline.title}
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {discipline.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex gap-3 text-sm leading-relaxed text-gray-400"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-[#8245ec]"
+                          />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
-          </div>
-        ))}
+
+            {/* Stack */}
+            <footer className="border-t border-white/10 p-6 sm:p-10">
+              <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+                Technology Stack
+              </h4>
+              <ul className="flex flex-wrap gap-2">
+                {experience.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-gray-300"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </footer>
+          </article>
+        </Reveal>
       </div>
     </section>
   );

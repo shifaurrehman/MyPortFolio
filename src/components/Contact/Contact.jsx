@@ -2,113 +2,169 @@ import emailjs from "@emailjs/browser";
 import React, { useRef, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { emailjsConfig, profile } from "../../constants";
+import SectionHeader from "../SectionHeader/SectionHeader";
+import Reveal from "../Reveal/Reveal";
 
 const Contact = () => {
   const form = useRef();
-  const [isSent, setIsSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    setIsSending(true);
     try {
-      emailjs.sendForm(
-        "service_5jypf7h", //EmailJS Service ID
-        "template_6xfaqjv", //EmailJS Template ID
+      // sendForm returns a promise — await it so failures are reported honestly.
+      await emailjs.sendForm(
+        emailjsConfig.serviceId,
+        emailjsConfig.templateId,
         form.current,
-        "Wsoy-DN0p-JRoG5pP" // EmailJS Public Key
+        emailjsConfig.publicKey
       );
-      setIsSent(true);
       form.current.reset();
       toast.success("Message sent successfully!", {
         position: "top-right",
         autoClose: 3000,
-        hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         theme: "dark",
       });
     } catch (error) {
-      setIsSent(true);
       console.error("Error sending message:", error);
       toast.error("Failed to send message. Please try again.", {
         position: "top-right",
         autoClose: 3000,
-        hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         theme: "dark",
       });
     } finally {
-      setIsSent(false);
+      setIsSending(false);
     }
   };
+
+  const inputClasses =
+    "w-full rounded-xl border border-white/10 bg-[#0d0a24] px-4 py-3 text-white placeholder-gray-600 transition-colors duration-300 focus:border-[#8245ec] focus:outline-none";
+
   return (
-    <section
-      id="contact"
-      className="flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
-    >
+    <section id="contact" className="border-t border-white/5 py-24 sm:py-28">
       <ToastContainer />
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">CONTACT</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          I'd love to hear from you—reach out for any opportunities or
-          questions!
-        </p>
-      </div>
-      {/* Contact Form */}
-      <div className="flex flex-col mt-8 p-8 w-full max-w-md border border-gray-700 bg-[#0d081f] shadow-lg rounded-lg">
-        <h3 className="text-2xl font-semibold text-white text-center py-1">
-          Connect with me<span className="ml-2">🚀</span>
-        </h3>
-        <form
-          ref={form}
-          onSubmit={sendEmail}
-          className="mt-4 flex flex-col space-y-4"
-        >
-          <input
-            type="email"
-            name="user_email"
-            placeholder="Your Email"
-            required
-            className="w-full py-2 px-2 my-2 border-r-2 text-white rounded-md bg-[#131025] border border-gray-600 text-lg focus:border-purple-500 focus:outline-none"
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+        <Reveal>
+          <SectionHeader
+            eyebrow="Contact"
+            title="Get In Touch"
+            lede="I'm open to new opportunities and interesting engineering problems — send a message and I'll get back to you."
           />
-          <input
-            type="text"
-            name="user_name"
-            placeholder="Your Name"
-            required
-            className="w-full py-2 px-2 my-2 border-r-2 text-white rounded-md bg-[#131025] border border-gray-600 text-lg focus:border-purple-500 focus:outline-none"
-          />
-          <input
-            name="subject"
-            placeholder="Subject"
-            type="text"
-            required
-            className="w-full py-2 px-2 my-2 border-r-2 text-white rounded-md bg-[#131025] border border-gray-600 text-lg focus:border-purple-500 focus:outline-none"
-          />
-          <textarea
-            name="message"
-            placeholder="Message"
-            rows={4}
-            required
-            className="w-full py-2 px-2 my-2 border-r-2 text-white rounded-md bg-[#131025] border border-gray-600 text-lg focus:border-purple-500 focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={isSent}
-            className={`w-full py-3 text-white font-semibold rounded-md transition
-            ${
-              isSent
-                ? "bg-gray-500 cursor-not-allowed"
-                : "bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-80"
-            }`}
-          >
-            {isSent ? "Sending..." : "Send"}
-          </button>
-        </form>
+        </Reveal>
+
+        <Reveal>
+          <div className="mx-auto w-full max-w-xl rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-10">
+            <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-5">
+              <div>
+                <label
+                  htmlFor="user_name"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Name
+                </label>
+                <input
+                  id="user_name"
+                  type="text"
+                  name="user_name"
+                  placeholder="Your name"
+                  required
+                  autoComplete="name"
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="user_email"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Email
+                </label>
+                <input
+                  id="user_email"
+                  type="email"
+                  name="user_email"
+                  placeholder="Your email"
+                  required
+                  autoComplete="email"
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="subject"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Subject
+                </label>
+                <input
+                  id="subject"
+                  type="text"
+                  name="subject"
+                  placeholder="Subject"
+                  required
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Message"
+                  rows={5}
+                  required
+                  className={inputClasses}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isSending}
+                className={`mt-2 rounded-full py-3 text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7] ${
+                  isSending
+                    ? "cursor-not-allowed bg-white/10 text-gray-500"
+                    : "bg-[#8245ec] text-white hover:bg-[#9a63f0]"
+                }`}
+              >
+                {isSending ? "Sending…" : "Send Message"}
+              </button>
+            </form>
+
+            <p className="mt-8 text-center text-sm text-gray-500">
+              Prefer email or socials? Find me on{" "}
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              >
+                GitHub
+              </a>{" "}
+              or{" "}
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              >
+                LinkedIn
+              </a>
+              .
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

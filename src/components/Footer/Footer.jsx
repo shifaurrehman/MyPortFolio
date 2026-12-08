@@ -1,91 +1,72 @@
 import React from "react";
-import { menuItems } from "../../constants";
-import {
-  FaFacebook,
-  FaTwitter,
-  FaLinkedin,
-  FaInstagram,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { navItems, profile } from "../../constants";
 
 const Footer = () => {
-  // const handleScroll = (id) => {
-  //   const element = document.getElementById(id);
-  //   if (element) {
-  //     element.scrollIntoView({ behavior: "smooth" });
-  //   }
-  // };
   const handleScroll = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      let offset = 0;
-      // Apply -60px only for "about" section (you can change id)
-      if (id === "about") {
-        offset = -60;
-      }
-
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + offset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <footer className="flex w-full py-3 px-4">
-      <div className="container mx-auto text-center">
-        <div className="flex flex-row justify-center w-full">
-          <h2 className="text-[#8245ec] text-xl font-semibold text-center">
-            Shifa Ur Rehman
-          </h2>
-        </div>
-        <nav className="flex flex-wrap justify-center space-x-6 my-4">
-          {menuItems.map((item) => (
-            <button
-              className="text-white hover:text-[#8245ec]"
-              onClick={() => handleScroll(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-        {/* Social Media Icons - Responsive */}
-        <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            {
-              icon: <FaFacebook />,
-              link: "https://www.facebook.com/tarun.kaushik.3511041/",
-            },
-            {
-              icon: <FaTwitter />,
-              link: "https://twitter.com/CodingMaster6?s=09",
-            },
-            {
-              icon: <FaLinkedin />,
-              link: "https://www.linkedin.com/in/tarun-kaushik-553b441a4",
-            },
-            {
-              icon: <FaInstagram />,
-              link: "https://www.instagram.com/coding_.master/",
-            },
-            {
-              icon: <FaYoutube />,
-              link: "https://www.youtube.com/codingmasteryt",
-            },
-          ].map((item, index) => (
+    <footer className="border-t border-white/5 bg-black/20">
+      <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:px-8">
+        <div className="flex flex-col items-center gap-7 text-center">
+          <button
+            type="button"
+            onClick={() => handleScroll("home")}
+            className="text-lg font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a855f7]"
+          >
+            <span className="text-[#8245ec]">&lt;</span>
+            <span>Shifa</span>
+            <span className="text-[#8245ec]"> /</span>
+            <span> Ur Rehman</span>
+            <span className="text-[#8245ec]"> /&gt;</span>
+          </button>
+
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-gray-400">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleScroll(item.id)}
+                    className="transition-colors duration-300 hover:text-[#a855f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a855f7]"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex gap-5">
             <a
-              key={index}
-              // href={item.link}
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110 text-white"
+              aria-label="Shifa Ur Rehman on GitHub"
+              className="text-gray-400 transition-all duration-300 hover:scale-110 hover:text-white"
             >
-              {item.icon}
+              <FaGithub size={20} aria-hidden="true" />
             </a>
-          ))}
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Shifa Ur Rehman on LinkedIn"
+              className="text-gray-400 transition-all duration-300 hover:scale-110 hover:text-white"
+            >
+              <FaLinkedinIn size={20} aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="text-xs text-gray-600">
+            © 2026 {profile.name}. All rights reserved.
+          </p>
         </div>
-        <p className="text-center text-gray-400 py-4">
-          © 2025 Shifa Ur Rehman. All rights reserved.
-        </p>
       </div>
     </footer>
   );

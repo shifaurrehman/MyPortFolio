@@ -1,32 +1,52 @@
 import React, { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-
-const menuItems = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Projects" },
-  { id: "education", label: "Education" },
-];
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { navItems, profile } from "../../constants";
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("home");
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
+  // Frosted background once the page scrolls.
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 50); // Adjust the value as needed
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Smooth scroll function
+  // Track the section currently in view.
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -60% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Close the mobile menu with Escape.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const handleMenuItemClick = (sectionId) => {
     setActiveSection(sectionId);
     setIsOpen(false);
@@ -37,106 +57,118 @@ const Navbar = () => {
     }
   };
 
+  const socialLinks = [
+    { label: "GitHub", href: profile.github, Icon: FaGithub },
+    { label: "LinkedIn", href: profile.linkedin, Icon: FaLinkedinIn },
+  ];
+
   return (
     <nav
-      className={`fixed top-0 w-full z-50 trasition duration-300 px-[7vw] md:px-[7vw] md:px-[20vw] ${
+      aria-label="Primary"
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "bg-[#050414] bg-opacity-50 backdrop-blur-md shadow-md"
+          ? "border-b border-white/5 bg-[#050414]/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <div className="text-white py-5 flex justify-between items-center">
+      <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6 sm:px-8">
         {/* Logo */}
-        <div className="text-lg font-semibold cursor-pointer">
+        <button
+          type="button"
+          onClick={() => handleMenuItemClick("home")}
+          className="text-base font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a855f7] sm:text-lg"
+          aria-label="Back to top"
+        >
           <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Shifa</span>
-          <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Ur Rehman</span>
-          <span className="text-[#8245ec]">&gt;</span>
-        </div>
-        {/* Menu Items */}
-        <ul className="hidden md:flex space-x-8 text-gray-300">
-          {menuItems.map((item) => (
-            <li
-              key={item.id}
-              className={`cursor-pointer hover:text-[#8245ec] ${
-                activeSection === item.id ? "text-[#8245ec]" : ""
-              }`}
-            >
-              <button onClick={() => handleMenuItemClick(item.id)}>
+          <span>Shifa</span>
+          <span className="text-[#8245ec]"> /</span>
+          <span> Ur Rehman</span>
+          <span className="text-[#8245ec]"> /&gt;</span>
+        </button>
+
+        {/* Desktop menu */}
+        <ul className="hidden items-center gap-7 text-sm text-gray-400 md:flex">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => handleMenuItemClick(item.id)}
+                className={`transition-colors duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a855f7] ${
+                  activeSection === item.id
+                    ? "font-medium text-white"
+                    : "font-normal"
+                }`}
+                aria-current={activeSection === item.id ? "true" : undefined}
+              >
                 {item.label}
               </button>
             </li>
           ))}
         </ul>
-        {/* Social Icons */}
-        <div className="hidden md:flex space-x-4">
-          <a
-            href="https://github.com/shifaurrehman"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[8245ec]"
-          >
-            <FaGithub size={24} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/shifa-ur-rehman-0a1b44321/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[8245ec]"
-          >
-            <FaLinkedin size={24} />
-          </a>
+
+        {/* Desktop socials */}
+        <div className="hidden items-center gap-4 md:flex">
+          {socialLinks.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Shifa Ur Rehman on ${social.label}`}
+              className="text-gray-400 transition-colors duration-300 hover:text-[#a855f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a855f7]"
+            >
+              <social.Icon size={20} aria-hidden="true" />
+            </a>
+          ))}
         </div>
-        {/* Mobile Menu Icon */}
-        <div className="md:hidden">
-          {isOpen ? (
-            <FiX
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(false)}
-            />
-          ) : (
-            <FiMenu
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(true)}
-            />
-          )}
-        </div>
+
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          className="text-2xl text-[#a855f7] md:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+        >
+          {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+        </button>
       </div>
-      {/* Mobile Menu */}
+
+      {/* Mobile menu */}
       {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#050414] bg-opacity-50 backdrop-filter backdrop-blur-lg z-50 rounded-lg shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-gray-300">
-            {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-white ${
-                  activeSection === item.id ? "text-[#8245ec]" : ""
-                }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
+        <div
+          id="mobile-menu"
+          className="border-b border-white/5 bg-[#0a081d] md:hidden"
+        >
+          <ul className="flex flex-col gap-1 px-6 py-4 text-sm text-gray-300">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => handleMenuItemClick(item.id)}
+                  className={`w-full rounded-lg px-3 py-2.5 text-left transition-colors duration-300 hover:bg-white/5 hover:text-white ${
+                    activeSection === item.id ? "text-[#a855f7]" : ""
+                  }`}
+                >
                   {item.label}
                 </button>
               </li>
             ))}
-            <div className="flex space-x-4">
-              <a
-                href="https://github.com/shifaurrehman"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaGithub size={24} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shifa-ur-rehman-0a1b44321/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaLinkedin size={24} />
-              </a>
-            </div>
+            <li className="mt-2 flex gap-4 px-3 py-2">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Shifa Ur Rehman on ${social.label}`}
+                  className="text-gray-400 transition-colors hover:text-white"
+                >
+                  <social.Icon size={20} aria-hidden="true" />
+                </a>
+              ))}
+            </li>
           </ul>
         </div>
       )}

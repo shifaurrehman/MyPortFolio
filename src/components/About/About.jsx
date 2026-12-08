@@ -1,78 +1,65 @@
 import React from "react";
-import ReactTypingEffect from "react-typing-effect";
-import Tilt from "react-parallax-tilt";
-import profileImage from "../../assets/myPic.jpeg";
+import { FiSmartphone, FiMonitor, FiServer, FiDatabase } from "react-icons/fi";
+import { about, profile } from "../../constants";
+import SectionHeader from "../SectionHeader/SectionHeader";
+import Reveal from "../Reveal/Reveal";
+
+const focusAreaIcons = {
+  "Mobile Development": FiSmartphone,
+  "Frontend Development": FiMonitor,
+  "Backend Development": FiServer,
+  "Database Engineering": FiDatabase,
+};
 
 const About = () => {
   return (
     <section
       id="about"
-      className="py-4 px-[7vw] md:px-[7vw] lg:px-[20vw] font-sans mt-16 md:mt-24 lg:mt-32"
+      className="border-t border-white/5 py-24 sm:py-28"
     >
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center">
-        {/* left side */}
-        <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
-          {/* greeting */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-2 leading-tight">
-            Hi, I am
-          </h1>
-          {/* name */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
-            Shifa Ur Rehman
-          </h2>
-          {/* typing effect */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 text-[#8245ec] leading-tight">
-            <span className="text-white">I am a </span>
-            <ReactTypingEffect
-              text={["Fullstack Developer", "App Developer", "Coder"]}
-              speed={100}
-              eraseSpeed={50}
-              typingDelay={500}
-              eraseDelay={2000}
-              cursorRenderer={(cursor) => (
-                <span className="text-[#8245ec]">{cursor}</span>
-              )}
-            />
-          </h3>
-          {/* description */}
-          <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
-            I am a Software Engineer with over 1+ years of experience in
-            building scalable mobile and web applications. Skilled in both front-end and
-            back-end development, I specialize in the MERN stack and other
-            modern technologies to create seamless user experiences and
-            efficient solutions.
-          </p>
-          {/* Resume Button */}
-          <a
-            // href="https://drive.google.com/file/d/1_pLl2wjYVCU-wnqXIhjhYr0YC0SJXvwv/view?usp=sharing"
-            // target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-white py-3 px-8 rounded-full mt-5 text-lg font-bold transition duration-300 transform hover:scale-105"
-            style={{
-              background: "linear-gradient(90deg, #8245ec, #a855f7)",
-              boxShadow: "0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec",
-            }}
-          >
-            DOWNLOAD CV
-          </a>
-        </div>
-        {/* right side - profile image */}
-        <div className="md:w-1/2 flex justify-center md:justify-end">
-          <Tilt
-            className="w-48 h-48 sm:w-64 sm:h-64 md:w-[30rem] md:h-[30rem] border-4 border-purple-700 rounded-full"
-            tiltMaxAngleX={20}
-            tiltMaxAngleY={20}
-            perspective={1000}
-            scale={1.05}
-            transitionSpeed={1000}
-            gyroscope={true}
-          >
-            <img
-              src={profileImage}
-              alt="Shifa Ur Rehman"
-              className="w-full h-full rounded-full object-cover drop-shadow-[0_10px_20px_rgba(130,69,236,0.5)]"
-            />
-          </Tilt>
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+        <Reveal>
+          <SectionHeader
+            eyebrow="About"
+            title="Engineering Across the Stack"
+          />
+        </Reveal>
+
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          {/* Introduction */}
+          <Reveal>
+            <div className="space-y-5 text-base leading-relaxed text-gray-400 sm:text-lg">
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+              <p className="text-gray-500">
+                — {profile.name}, {profile.title}, {profile.location}.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Focus areas */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {about.focusAreas.map((area, index) => {
+              const Icon = focusAreaIcons[area.title] || FiServer;
+              return (
+                <Reveal key={area.title} delay={index * 80}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-[#8245ec]/40">
+                    <Icon
+                      aria-hidden="true"
+                      className="mb-3 text-xl text-[#a855f7]"
+                    />
+                    <h3 className="mb-2 text-base font-semibold text-white">
+                      {area.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-gray-400">
+                      {area.description}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
