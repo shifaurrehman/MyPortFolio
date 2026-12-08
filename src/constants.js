@@ -35,6 +35,7 @@ export const hero = {
     "I'm Shifa Ur Rehman, a Software Engineer experienced in building production applications across mobile, web, and backend systems. I work with React Native, React, Next.js, Laravel, NestJS, and PostgreSQL to develop end-to-end software features.",
   primaryCta: { label: "View My Work", target: "#projects" },
   secondaryCta: { label: "Get In Touch", target: "#contact" },
+  cvCta: { label: "Download CV", href: "/resume.pdf" },
 };
 
 // ----- About -----------------------------------------------------------------

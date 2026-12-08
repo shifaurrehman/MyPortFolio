@@ -45,6 +45,13 @@ const Hero = () => {
             >
               {hero.secondaryCta.label}
             </button>
+            <a
+              href={hero.cvCta.href}
+              download
+              className="rounded-full border border-[#8245ec]/50 px-7 py-3 text-sm font-semibold text-gray-200 transition-colors duration-300 hover:border-[#a855f7] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7]"
+            >
+              {hero.cvCta.label}
+            </a>
           </div>
 
           {/* Location + socials */}
